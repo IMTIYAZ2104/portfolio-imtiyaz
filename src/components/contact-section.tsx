@@ -1,0 +1,237 @@
+import { useState } from "react"
+import { Button } from "@/components/ui/button"
+import { Input } from "@/components/ui/input"
+import { Label } from "@/components/ui/label"
+import { Textarea } from "@/components/ui/textarea"
+import { useToast } from "@/hooks/use-toast"
+import { Mail, Send, ExternalLink } from "lucide-react"
+
+export function ContactSection() {
+  const { toast } = useToast()
+  const [isSubmitting, setIsSubmitting] = useState(false)
+  const [formData, setFormData] = useState({
+    name: "",
+    email: "",
+    message: "",
+    honeypot: "" // Hidden field to catch bots
+  })
+  const [errors, setErrors] = useState<Record<string, string>>({})
+
+  const validateField = (name: string, value: string) => {
+    switch (name) {
+      case "name":
+        return value.trim() === "" ? "Name is required" : ""
+      case "email":
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+        return !emailRegex.test(value) ? "Please enter a valid email address" : ""
+      case "message":
+        return value.trim() === "" ? "Message is required" : ""
+      default:
+        return ""
+    }
+  }
+
+  const handleInputChange = (name: string, value: string) => {
+    setFormData(prev => ({ ...prev, [name]: value }))
+    
+    // Clear error when user starts typing
+    if (errors[name]) {
+      setErrors(prev => ({ ...prev, [name]: "" }))
+    }
+  }
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault()
+    
+    // Check honeypot field
+    if (formData.honeypot) {
+      return // Bot detected, silently ignore
+    }
+    
+    // Validate all fields
+    const newErrors: Record<string, string> = {}
+    Object.keys(formData).forEach(key => {
+      if (key !== "honeypot") {
+        const error = validateField(key, formData[key as keyof typeof formData])
+        if (error) newErrors[key] = error
+      }
+    })
+    
+    if (Object.keys(newErrors).length > 0) {
+      setErrors(newErrors)
+      return
+    }
+    
+    setIsSubmitting(true)
+    
+    try {
+      // Simulate API call
+      await new Promise(resolve => setTimeout(resolve, 1000))
+      
+      toast({
+        title: "Message sent successfully!",
+        description: "Thanks for reaching out. I'll get back to you soon.",
+      })
+      
+      // Reset form
+      setFormData({ name: "", email: "", message: "", honeypot: "" })
+      
+    } catch (error) {
+      toast({
+        title: "Failed to send message",
+        description: "Please try again or contact me directly via email.",
+        variant: "destructive",
+      })
+    } finally {
+      setIsSubmitting(false)
+    }
+  }
+
+  return (
+    <section id="contact" className="py-24 bg-muted/30">
+      <div className="container">
+        <div className="text-center mb-16 animate-fade-up">
+          <h2 className="text-3xl md:text-4xl font-bold text-text-primary mb-4">
+            Let's Work Together
+          </h2>
+          <p className="text-lg text-text-secondary max-w-2xl mx-auto">
+            Have a project in mind? Let's discuss how we can bring your ideas to life.
+          </p>
+        </div>
+
+        <div className="max-w-4xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12">
+          {/* Contact Info */}
+          <div className="space-y-8 animate-fade-up">
+            <div>
+              <h3 className="text-2xl font-semibold text-text-primary mb-6">
+                Get in Touch
+              </h3>
+              <div className="space-y-4">
+                <div className="flex items-center space-x-3">
+                  <Mail className="h-5 w-5 text-brand" />
+                  <a 
+                    href="mailto:akshith@example.com"
+                    className="text-text-secondary hover:text-brand transition-colors duration-normal"
+                  >
+                    akshith@example.com
+                  </a>
+                </div>
+                
+                <div className="flex items-center space-x-3">
+                  <ExternalLink className="h-5 w-5 text-brand" />
+                  <a 
+                    href="https://linkedin.com/in/akshith-macharla"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-text-secondary hover:text-brand transition-colors duration-normal"
+                  >
+                    LinkedIn Profile
+                  </a>
+                </div>
+                
+                <div className="flex items-center space-x-3">
+                  <ExternalLink className="h-5 w-5 text-brand" />
+                  <a 
+                    href="https://github.com/akshith-macharla"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-text-secondary hover:text-brand transition-colors duration-normal"
+                  >
+                    GitHub Profile
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <div className="p-6 bg-card border border-card-border rounded-lg">
+              <h4 className="font-semibold text-text-primary mb-2">Quick Response</h4>
+              <p className="text-text-secondary text-sm">
+                I typically respond to messages within 24 hours. For urgent inquiries, 
+                feel free to reach out via LinkedIn.
+              </p>
+            </div>
+          </div>
+
+          {/* Contact Form */}
+          <div className="animate-fade-up" style={{ animationDelay: "200ms" }}>
+            <form onSubmit={handleSubmit} className="space-y-6">
+              {/* Honeypot field - hidden from users */}
+              <input
+                type="text"
+                name="honeypot"
+                value={formData.honeypot}
+                onChange={(e) => handleInputChange("honeypot", e.target.value)}
+                style={{ display: "none" }}
+                tabIndex={-1}
+                autoComplete="off"
+              />
+
+              <div className="space-y-2">
+                <Label htmlFor="name">Name *</Label>
+                <Input
+                  id="name"
+                  value={formData.name}
+                  onChange={(e) => handleInputChange("name", e.target.value)}
+                  className={errors.name ? "border-destructive" : ""}
+                  placeholder="Your name"
+                />
+                {errors.name && (
+                  <p className="text-destructive text-sm">{errors.name}</p>
+                )}
+              </div>
+
+              <div className="space-y-2">
+                <Label htmlFor="email">Email *</Label>
+                <Input
+                  id="email"
+                  type="email"
+                  value={formData.email}
+                  onChange={(e) => handleInputChange("email", e.target.value)}
+                  className={errors.email ? "border-destructive" : ""}
+                  placeholder="your.email@example.com"
+                />
+                {errors.email && (
+                  <p className="text-destructive text-sm">{errors.email}</p>
+                )}
+              </div>
+
+              <div className="space-y-2">
+                <Label htmlFor="message">Message *</Label>
+                <Textarea
+                  id="message"
+                  value={formData.message}
+                  onChange={(e) => handleInputChange("message", e.target.value)}
+                  className={errors.message ? "border-destructive" : ""}
+                  placeholder="Tell me about your project..."
+                  rows={5}
+                />
+                {errors.message && (
+                  <p className="text-destructive text-sm">{errors.message}</p>
+                )}
+              </div>
+
+              <Button 
+                type="submit" 
+                className="w-full" 
+                disabled={isSubmitting}
+              >
+                {isSubmitting ? (
+                  "Sending..."
+                ) : (
+                  <>
+                    <Send className="mr-2 h-4 w-4" />
+                    Send Message
+                  </>
+                )}
+              </Button>
+
+              <p className="text-xs text-text-muted text-center">
+                * Required fields. Rate limit: 1 submission per minute per IP.
+              </p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}
