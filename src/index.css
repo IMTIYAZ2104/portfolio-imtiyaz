@@ -148,3 +148,14 @@
     }
   }
 }
+
+@layer components {
+  /* Utility class for smooth hover scaling */
+  .hover-scale {
+    @apply transition-transform duration-fast;
+  }
+  
+  .hover-scale:hover {
+    @apply scale-105;
+  }
+}

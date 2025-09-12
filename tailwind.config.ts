@@ -137,6 +137,65 @@ export default {
             boxShadow: "var(--shadow-lg)",
           },
         },
+        // Space-themed animations
+        "fall-star": {
+          "0%": {
+            transform: "translateY(-100vh) translateX(0) rotate(0deg)",
+            opacity: "0",
+          },
+          "10%": {
+            opacity: "1",
+          },
+          "90%": {
+            opacity: "1",
+          },
+          "100%": {
+            transform: "translateY(100vh) translateX(-20px) rotate(45deg)",
+            opacity: "0",
+          },
+        },
+        "float-slow": {
+          "0%, 100%": {
+            transform: "translateY(0px) translateX(0px)",
+          },
+          "33%": {
+            transform: "translateY(-20px) translateX(10px)",
+          },
+          "66%": {
+            transform: "translateY(10px) translateX(-5px)",
+          },
+        },
+        "float-medium": {
+          "0%, 100%": {
+            transform: "translateY(0px) translateX(0px) scale(1)",
+          },
+          "25%": {
+            transform: "translateY(-15px) translateX(8px) scale(1.1)",
+          },
+          "50%": {
+            transform: "translateY(-5px) translateX(-12px) scale(0.9)",
+          },
+          "75%": {
+            transform: "translateY(12px) translateX(5px) scale(1.05)",
+          },
+        },
+        "float-fast": {
+          "0%, 100%": {
+            transform: "translateY(0px) translateX(0px) rotate(0deg)",
+          },
+          "20%": {
+            transform: "translateY(-10px) translateX(15px) rotate(2deg)",
+          },
+          "40%": {
+            transform: "translateY(5px) translateX(-8px) rotate(-1deg)",
+          },
+          "60%": {
+            transform: "translateY(-8px) translateX(-3px) rotate(1deg)",
+          },
+          "80%": {
+            transform: "translateY(8px) translateX(12px) rotate(-2deg)",
+          },
+        },
         // Accordion animations
         "accordion-down": {
           from: { height: "0" },
@@ -155,6 +214,11 @@ export default {
         "lift": "lift var(--transition-fast) ease-out",
         "accordion-down": "accordion-down 0.2s ease-out",
         "accordion-up": "accordion-up 0.2s ease-out",
+        // Space-themed animations
+        "fall-star": "fall-star infinite linear",
+        "float-slow": "float-slow 8s ease-in-out infinite",
+        "float-medium": "float-medium 6s ease-in-out infinite",
+        "float-fast": "float-fast 4s ease-in-out infinite",
       },
     },
   },

@@ -1,5 +1,6 @@
 import { Button } from "@/components/ui/button"
 import { ArrowDown, Download, ExternalLink } from "lucide-react"
+import { AnimatedBackground } from "@/components/animated-background"
 
 export function HeroSection() {
   const scrollToWork = () => {
@@ -16,20 +17,8 @@ export function HeroSection() {
 
   return (
     <section className="min-h-screen flex items-center justify-center pt-20 pb-16 relative overflow-hidden">
-      {/* Animated Background */}
-      <div className="absolute inset-0 -z-10">
-        {/* Gradient Background */}
-        <div className="absolute inset-0 bg-gradient-to-br from-brand/5 via-transparent to-brand/3 animate-pulse" />
-        
-        {/* Floating Geometric Elements */}
-        <div className="absolute top-1/4 left-1/4 w-2 h-2 bg-brand/20 rounded-full animate-bounce" style={{ animationDelay: "0s", animationDuration: "3s" }} />
-        <div className="absolute top-3/4 right-1/3 w-1 h-1 bg-brand/30 rounded-full animate-bounce" style={{ animationDelay: "1s", animationDuration: "4s" }} />
-        <div className="absolute top-1/2 right-1/4 w-1.5 h-1.5 bg-brand/20 rounded-full animate-bounce" style={{ animationDelay: "2s", animationDuration: "5s" }} />
-        <div className="absolute bottom-1/3 left-1/3 w-1 h-1 bg-brand/25 rounded-full animate-bounce" style={{ animationDelay: "0.5s", animationDuration: "3.5s" }} />
-        
-        {/* Grid Pattern */}
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_1px_1px,hsl(var(--border))_1px,transparent_0)] bg-[length:32px_32px] opacity-30" />
-      </div>
+      {/* Space-themed Animated Background */}
+      <AnimatedBackground />
       
       <div className="container max-w-4xl relative z-10">
         <div className="text-center space-y-8">
