@@ -101,16 +101,6 @@ export function AboutSection() {
             </div>
           </div>
 
-          {/* Testimonial */}
-          <div className="bg-card border border-card-border rounded-xl p-8 text-center animate-fade-up" style={{ animationDelay: "600ms" }}>
-            <blockquote className="text-xl text-text-primary leading-relaxed mb-6">
-              "Akshith brings a rare mix of design sensitivity and engineering discipline. 
-              He iterates fast, communicates clearly, and ships with measurable improvements."
-            </blockquote>
-            <cite className="text-text-secondary font-medium">
-              — Development Team Lead, LearnFlu
-            </cite>
-          </div>
         </div>
       </div>
     </section>
