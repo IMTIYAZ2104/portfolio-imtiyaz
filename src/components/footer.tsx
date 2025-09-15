@@ -1,13 +1,10 @@
 import { Download, Github, Linkedin, Mail } from "lucide-react"
 import { Button } from "@/components/ui/button"
-import { SOCIAL_LINKS } from "@/lib/link-utils"
+import { SOCIALS, openResume } from "@/config/socials"
 
 export function Footer() {
   const currentYear = new Date().getFullYear()
 
-  const downloadCV = () => {
-    window.open(SOCIAL_LINKS.resumeDownload, '_blank')
-  }
 
   return (
     <footer className="border-t border-border bg-background">
@@ -25,10 +22,10 @@ export function Footer() {
           <div className="flex justify-center items-center space-x-8">
             <div className="flex flex-col items-center space-y-2 group">
               <a 
-                href={SOCIAL_LINKS.linkedin}
+                href={SOCIALS.linkedIn}
                 target="_blank" 
                 rel="noopener noreferrer"
-                className="text-text-secondary hover:text-brand transition-colors duration-normal p-2 rounded-lg hover:bg-brand/5 min-h-[44px] min-w-[44px] flex items-center justify-center"
+                className="text-text-secondary hover:text-brand transition-colors duration-normal p-2 rounded-lg hover:bg-brand/5 min-touch flex items-center justify-center"
                 aria-label="LinkedIn Profile"
               >
                 <Linkedin className="h-6 w-6" />
@@ -38,10 +35,10 @@ export function Footer() {
             
             <div className="flex flex-col items-center space-y-2 group">
               <a 
-                href={SOCIAL_LINKS.github}
+                href={SOCIALS.github}
                 target="_blank" 
                 rel="noopener noreferrer"
-                className="text-text-secondary hover:text-brand transition-colors duration-normal p-2 rounded-lg hover:bg-brand/5 min-h-[44px] min-w-[44px] flex items-center justify-center"
+                className="text-text-secondary hover:text-brand transition-colors duration-normal p-2 rounded-lg hover:bg-brand/5 min-touch flex items-center justify-center"
                 aria-label="GitHub Profile"
               >
                 <Github className="h-6 w-6" />
@@ -51,9 +48,9 @@ export function Footer() {
             
             <div className="flex flex-col items-center space-y-2 group">
               <a 
-                href={SOCIAL_LINKS.email}
-                className="text-text-secondary hover:text-brand transition-colors duration-normal p-2 rounded-lg hover:bg-brand/5 min-h-[44px] min-w-[44px] flex items-center justify-center"
-                aria-label="Email"
+                href={SOCIALS.email}
+                className="text-text-secondary hover:text-brand transition-colors duration-normal p-2 rounded-lg hover:bg-brand/5 min-touch flex items-center justify-center"
+                aria-label="Email Akshith"
               >
                 <Mail className="h-6 w-6" />
               </a>
@@ -66,9 +63,9 @@ export function Footer() {
             <Button 
               variant="outline" 
               size="sm"
-              onClick={downloadCV}
-              className="group min-h-[44px]"
-              aria-label="Download Resume PDF"
+              onClick={openResume}
+              className="group min-touch"
+              aria-label="Download Akshith's resume PDF"
             >
               <Download className="mr-2 h-4 w-4 group-hover:scale-110 transition-transform duration-fast" />
               Resume PDF

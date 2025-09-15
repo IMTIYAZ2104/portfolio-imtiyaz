@@ -1,7 +1,7 @@
 import { ThemeToggle } from "./theme-toggle"
 import { Button } from "@/components/ui/button"
 import { Download, Github, Linkedin, Mail } from "lucide-react"
-import { SOCIAL_LINKS } from "@/lib/link-utils"
+import { SOCIALS, openResume } from "@/config/socials"
 
 export function Navigation() {
   const scrollToSection = (sectionId: string) => {
@@ -11,9 +11,6 @@ export function Navigation() {
     }
   }
 
-  const downloadCV = () => {
-    window.open(SOCIAL_LINKS.resumeDownload, '_blank')
-  }
 
   return (
     <nav className="fixed top-0 w-full z-50 bg-background/80 backdrop-blur-sm border-b border-border">
@@ -64,11 +61,11 @@ export function Navigation() {
               variant="ghost"
               size="sm"
               asChild
-              className="w-10 h-10"
+              className="min-touch"
               aria-label="LinkedIn Profile"
             >
-              <a href={SOCIAL_LINKS.linkedin} target="_blank" rel="noopener noreferrer">
-                <Linkedin className="h-4 w-4" />
+              <a href={SOCIALS.linkedIn} target="_blank" rel="noopener noreferrer">
+                <Linkedin className="h-5 w-5" />
               </a>
             </Button>
             
@@ -76,11 +73,11 @@ export function Navigation() {
               variant="ghost"
               size="sm"
               asChild
-              className="w-10 h-10"
+              className="min-touch"
               aria-label="GitHub Profile"
             >
-              <a href={SOCIAL_LINKS.github} target="_blank" rel="noopener noreferrer">
-                <Github className="h-4 w-4" />
+              <a href={SOCIALS.github} target="_blank" rel="noopener noreferrer">
+                <Github className="h-5 w-5" />
               </a>
             </Button>
             
@@ -88,11 +85,11 @@ export function Navigation() {
               variant="ghost"
               size="sm"
               asChild
-              className="w-10 h-10"
-              aria-label="Email"
+              className="min-touch"
+              aria-label="Email Akshith"
             >
-              <a href={SOCIAL_LINKS.email}>
-                <Mail className="h-4 w-4" />
+              <a href={SOCIALS.email}>
+                <Mail className="h-5 w-5" />
               </a>
             </Button>
           </div>
@@ -101,9 +98,9 @@ export function Navigation() {
           <Button
             variant="outline"
             size="sm"
-            onClick={downloadCV}
-            className="hidden sm:inline-flex min-h-[44px]"
-            aria-label="Download Resume"
+            onClick={openResume}
+            className="hidden sm:inline-flex min-touch"
+            aria-label="Download Akshith's resume"
           >
             <Download className="h-4 w-4 mr-2" />
             Download Resume

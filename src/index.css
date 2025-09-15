@@ -13,10 +13,13 @@
     --background: 0 0% 100%;
     --foreground: 0 0% 4%;
     
-    /* Teal Brand Accent */
+    /* Teal Brand Accent - #14B8A6 */
     --brand: 172 81% 39%;        /* #14B8A6 - Teal 500 */
     --brand-hover: 172 84% 32%;  /* #0D9488 - Teal 600 */
     --brand-foreground: 0 0% 100%;
+    
+    /* Accent color for typing cursor and highlights */
+    --accent: 172 81% 39%;       /* Same as brand for consistency */
     
     /* Card & Surface Colors */
     --card: 0 0% 100%;
@@ -78,6 +81,9 @@
     --brand: 172 81% 39%;
     --brand-hover: 172 84% 32%;
     --brand-foreground: 0 0% 100%;
+    
+    /* Accent color for typing cursor and highlights */
+    --accent: 172 81% 39%;       /* Same as brand for consistency */
     
     /* Card & Surface Colors */
     --card: 223 23% 7%;

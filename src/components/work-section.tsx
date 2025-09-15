@@ -2,7 +2,7 @@ import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
 import { ExternalLink, TrendingUp, Github } from "lucide-react"
-import { PROJECT_LINKS } from "@/lib/link-utils"
+import { PROJECTS, assertProjectLink } from "@/config/socials"
 
 const projects = [
   {
@@ -15,8 +15,8 @@ const projects = [
       { label: "Request failures", value: "−25%" },
       { label: "Uptime", value: "99%" }
     ],
-    demo: PROJECT_LINKS.contactForm.demo,
-    github: PROJECT_LINKS.contactForm.github
+    demo: PROJECTS.contactForm.demo,
+    github: PROJECTS.contactForm.github
   },
   {
     id: "sprintboard",
@@ -28,8 +28,8 @@ const projects = [
       { label: "Demo engagement", value: "+30%" },
       { label: "Load time", value: "<1.5s" }
     ],
-    demo: PROJECT_LINKS.sprintBoard.demo,
-    github: PROJECT_LINKS.sprintBoard.github
+    demo: PROJECTS.sprintBoard.demo,
+    github: PROJECTS.sprintBoard.github
   },
   {
     id: "edufun",
@@ -41,19 +41,21 @@ const projects = [
       { label: "Responsive", value: "✓" },
       { label: "Branding", value: "✓" }
     ],
-    demo: PROJECT_LINKS.eduFun.demo,
-    github: PROJECT_LINKS.eduFun.github
+    demo: PROJECTS.eduFun.demo,
+    github: PROJECTS.eduFun.github
   }
-]
+] as const
 
 export function WorkSection() {
-  const handleLinkClick = (url: string, type: 'demo' | 'github') => {
-    if (!url) {
-      console.warn(`Missing ${type} link`)
+  const handleLinkClick = (url: string, type: 'demo' | 'github', projectTitle: string) => {
+    if (!url || url === '#') {
+      console.warn(`Missing ${type} link for ${projectTitle}`)
       return
     }
     window.open(url, '_blank', 'noopener,noreferrer')
   }
+
+  const isLinkAvailable = (url: string) => url && url !== '#' && url.trim() !== ''
 
   return (
     <section id="work" className="py-16 sm:py-20 lg:py-24 bg-muted/30">
@@ -109,25 +111,29 @@ export function WorkSection() {
 
               <CardFooter className="pt-4 flex-shrink-0">
                 <div className="flex flex-col sm:flex-row gap-2 w-full">
-                  <Button 
-                    size="sm"
-                    className="group flex-1 min-h-[44px]"
-                    onClick={() => handleLinkClick(project.demo, 'demo')}
-                    aria-label={`View live demo of ${project.title}`}
-                  >
-                    Live Demo
-                    <ExternalLink className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform duration-fast" />
-                  </Button>
-                  <Button 
-                    variant="outline" 
-                    size="sm"
-                    className="group flex-1 min-h-[44px]"
-                    onClick={() => handleLinkClick(project.github, 'github')}
-                    aria-label={`View GitHub repository for ${project.title}`}
-                  >
-                    <Github className="mr-2 h-4 w-4 group-hover:scale-110 transition-transform duration-fast" />
-                    GitHub
-                  </Button>
+                  {isLinkAvailable(project.demo) && (
+                    <Button 
+                      size="sm"
+                      className="group flex-1 min-touch"
+                      onClick={() => handleLinkClick(project.demo, 'demo', project.title)}
+                      aria-label={`View live demo of ${project.title}`}
+                    >
+                      Live Demo
+                      <ExternalLink className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform duration-fast" />
+                    </Button>
+                  )}
+                  {isLinkAvailable(project.github) && (
+                    <Button 
+                      variant="outline" 
+                      size="sm"
+                      className="group flex-1 min-touch"
+                      onClick={() => handleLinkClick(project.github, 'github', project.title)}
+                      aria-label={`View GitHub repository for ${project.title}`}
+                    >
+                      <Github className="mr-2 h-4 w-4 group-hover:scale-110 transition-transform duration-fast" />
+                      GitHub
+                    </Button>
+                  )}
                 </div>
               </CardFooter>
             </Card>
