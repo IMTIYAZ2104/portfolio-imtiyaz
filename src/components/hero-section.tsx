@@ -1,6 +1,8 @@
 import { Button } from "@/components/ui/button"
-import { ArrowDown, Download, ExternalLink } from "lucide-react"
+import { ArrowDown, Download } from "lucide-react"
 import { AnimatedBackground } from "@/components/animated-background"
+import { TypingAnimation } from "@/components/typing-animation"
+import { SOCIAL_LINKS } from "@/lib/link-utils"
 
 export function HeroSection() {
   const scrollToWork = () => {
@@ -11,42 +13,47 @@ export function HeroSection() {
   }
 
   const downloadCV = () => {
-    // This would trigger a PDF download
-    alert("CV download would be triggered here")
+    window.open(SOCIAL_LINKS.resumeDownload, '_blank')
   }
+
+  const typingTexts = [
+    "Hello, I'm",
+    "Akshith Macharla", 
+    "MERN Stack Developer"
+  ]
 
   return (
     <section className="min-h-screen flex items-center justify-center pt-20 pb-16 relative overflow-hidden">
       {/* Space-themed Animated Background */}
       <AnimatedBackground />
       
-      <div className="container max-w-4xl relative z-10">
-        <div className="text-center space-y-8">
-          {/* Status Badge */}
-          <div className="inline-flex items-center rounded-full bg-brand/10 px-4 py-2 text-sm font-medium text-brand border border-brand/20 animate-fade-in" style={{ animationDelay: "0.2s", animationFillMode: "both" }}>
-            <div className="w-2 h-2 bg-brand rounded-full mr-2 animate-pulse" />
-            Currently exploring advanced React patterns & Node performance tuning
-          </div>
-
-          {/* Main Headline */}
-          <div className="space-y-4">
-            <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold tracking-tight text-text-primary animate-fade-in" style={{ animationDelay: "0.4s", animationFillMode: "both" }}>
-              Building clean, fast{" "}
-              <span className="text-brand bg-gradient-to-r from-brand to-brand/80 bg-clip-text text-transparent animate-pulse">MERN experiences</span>{" "}
-              that scale.
-            </h1>
+      <div className="container max-w-5xl relative z-10">
+        <div className="text-center space-y-8 lg:space-y-12">
+          {/* Typing Animation Block */}
+          <div className="space-y-6">
+            <TypingAnimation
+              texts={typingTexts}
+              className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold tracking-tight text-text-primary leading-tight"
+              speed={80}
+              cursorColor="#14B8A6"
+            />
             
-            <p className="text-xl md:text-2xl text-text-secondary max-w-3xl mx-auto leading-relaxed animate-fade-in" style={{ animationDelay: "0.6s", animationFillMode: "both" }}>
-              MERN-focused developer shipping accessible, high-performance web apps with measurable impact—clean UI, reliable APIs, and rapid iteration from prototype to production.
-            </p>
+            {/* Static Subhead */}
+            <div className="mt-8 space-y-4 animate-fade-in" style={{ animationDelay: "3s", animationFillMode: "both" }}>
+              <p className="text-base sm:text-lg md:text-xl lg:text-2xl text-text-secondary max-w-4xl mx-auto leading-relaxed px-4">
+                I'm a passionate MERN Stack Developer with experience in building modern, responsive, and user-friendly web applications.
+                I love blending clean design with efficient code to create seamless user experiences.
+                Let's collaborate to bring your ideas to life with powerful, high-performance solutions!
+              </p>
+            </div>
           </div>
 
           {/* CTA Buttons */}
-          <div className="flex flex-col sm:flex-row gap-4 justify-center items-center pt-8 animate-fade-in" style={{ animationDelay: "0.8s", animationFillMode: "both" }}>
+          <div className="flex flex-col sm:flex-row gap-4 justify-center items-center pt-8 animate-fade-in" style={{ animationDelay: "3.5s", animationFillMode: "both" }}>
             <Button 
               size="lg" 
               onClick={scrollToWork}
-              className="group hover:shadow-lg hover:shadow-brand/20 transition-all duration-normal hover-scale"
+              className="group hover:shadow-lg hover:shadow-brand/20 transition-all duration-normal hover-scale w-full sm:w-auto"
             >
               View Work
               <ArrowDown className="ml-2 h-4 w-4 group-hover:translate-y-1 transition-transform duration-fast" />
@@ -56,40 +63,11 @@ export function HeroSection() {
               variant="outline" 
               size="lg"
               onClick={downloadCV}
-              className="group hover:bg-brand/5 hover:border-brand/50 transition-all duration-normal"
+              className="group hover:bg-brand/5 hover:border-brand/50 transition-all duration-normal w-full sm:w-auto"
             >
               <Download className="mr-2 h-4 w-4 group-hover:scale-110 transition-transform duration-fast" />
-              Download CV
+              Download Resume
             </Button>
-          </div>
-
-          {/* Social Links */}
-          <div className="flex justify-center space-x-6 pt-8 animate-fade-in" style={{ animationDelay: "1s", animationFillMode: "both" }}>
-            <a 
-              href="https://github.com" 
-              target="_blank" 
-              rel="noopener noreferrer"
-              className="text-text-muted hover:text-brand transition-all duration-normal hover-scale hover:shadow-md"
-            >
-              <ExternalLink className="h-5 w-5" />
-              <span className="sr-only">GitHub</span>
-            </a>
-            <a 
-              href="https://linkedin.com" 
-              target="_blank" 
-              rel="noopener noreferrer"
-              className="text-text-muted hover:text-brand transition-all duration-normal hover-scale hover:shadow-md"
-            >
-              <ExternalLink className="h-5 w-5" />
-              <span className="sr-only">LinkedIn</span>
-            </a>
-            <a 
-              href="mailto:akshith@example.com"
-              className="text-text-muted hover:text-brand transition-all duration-normal hover-scale hover:shadow-md"
-            >
-              <ExternalLink className="h-5 w-5" />
-              <span className="sr-only">Email</span>
-            </a>
           </div>
         </div>
       </div>

@@ -1,6 +1,7 @@
 import { ThemeToggle } from "./theme-toggle"
 import { Button } from "@/components/ui/button"
-import { Download, ExternalLink } from "lucide-react"
+import { Download, Github, Linkedin, Mail } from "lucide-react"
+import { SOCIAL_LINKS } from "@/lib/link-utils"
 
 export function Navigation() {
   const scrollToSection = (sectionId: string) => {
@@ -11,9 +12,7 @@ export function Navigation() {
   }
 
   const downloadCV = () => {
-    // This would trigger a PDF download
-    // For now, we'll just show an alert
-    alert("CV download would be triggered here")
+    window.open(SOCIAL_LINKS.resumeDownload, '_blank')
   }
 
   return (
@@ -58,27 +57,56 @@ export function Navigation() {
           </div>
         </div>
 
-        <div className="flex items-center space-x-4">
+        <div className="flex items-center space-x-2 lg:space-x-4">
+          {/* Social Icons - Always visible on larger screens */}
+          <div className="hidden md:flex items-center space-x-1">
+            <Button
+              variant="ghost"
+              size="sm"
+              asChild
+              className="w-10 h-10"
+              aria-label="LinkedIn Profile"
+            >
+              <a href={SOCIAL_LINKS.linkedin} target="_blank" rel="noopener noreferrer">
+                <Linkedin className="h-4 w-4" />
+              </a>
+            </Button>
+            
+            <Button
+              variant="ghost"
+              size="sm"
+              asChild
+              className="w-10 h-10"
+              aria-label="GitHub Profile"
+            >
+              <a href={SOCIAL_LINKS.github} target="_blank" rel="noopener noreferrer">
+                <Github className="h-4 w-4" />
+              </a>
+            </Button>
+            
+            <Button
+              variant="ghost"
+              size="sm"
+              asChild
+              className="w-10 h-10"
+              aria-label="Email"
+            >
+              <a href={SOCIAL_LINKS.email}>
+                <Mail className="h-4 w-4" />
+              </a>
+            </Button>
+          </div>
+
+          {/* Download Resume Button */}
           <Button
-            variant="ghost"
+            variant="outline"
             size="sm"
             onClick={downloadCV}
-            className="hidden sm:inline-flex"
+            className="hidden sm:inline-flex min-h-[44px]"
+            aria-label="Download Resume"
           >
             <Download className="h-4 w-4 mr-2" />
-            CV
-          </Button>
-          
-          <Button
-            variant="ghost"
-            size="sm"
-            asChild
-            className="hidden sm:inline-flex"
-          >
-            <a href="https://github.com" target="_blank" rel="noopener noreferrer">
-              <ExternalLink className="h-4 w-4 mr-2" />
-              GitHub
-            </a>
+            Download Resume
           </Button>
           
           <ThemeToggle />

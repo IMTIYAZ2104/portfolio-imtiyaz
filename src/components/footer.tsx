@@ -1,12 +1,12 @@
-import { Download, ExternalLink, Mail } from "lucide-react"
+import { Download, Github, Linkedin, Mail } from "lucide-react"
 import { Button } from "@/components/ui/button"
+import { SOCIAL_LINKS } from "@/lib/link-utils"
 
 export function Footer() {
   const currentYear = new Date().getFullYear()
 
   const downloadCV = () => {
-    // This would trigger a PDF download
-    alert("CV download would be triggered here")
+    window.open(SOCIAL_LINKS.resumeDownload, '_blank')
   }
 
   return (
@@ -22,32 +22,43 @@ export function Footer() {
           </div>
 
           {/* Social Links */}
-          <div className="flex justify-center space-x-6">
-            <a 
-              href="https://github.com/akshith-macharla" 
-              target="_blank" 
-              rel="noopener noreferrer"
-              className="text-text-secondary hover:text-brand transition-colors duration-normal"
-              aria-label="GitHub Profile"
-            >
-              <ExternalLink className="h-5 w-5" />
-            </a>
-            <a 
-              href="https://linkedin.com/in/akshith-macharla" 
-              target="_blank" 
-              rel="noopener noreferrer"
-              className="text-text-secondary hover:text-brand transition-colors duration-normal"
-              aria-label="LinkedIn Profile"
-            >
-              <ExternalLink className="h-5 w-5" />
-            </a>
-            <a 
-              href="mailto:akshith@example.com"
-              className="text-text-secondary hover:text-brand transition-colors duration-normal"
-              aria-label="Email"
-            >
-              <Mail className="h-5 w-5" />
-            </a>
+          <div className="flex justify-center items-center space-x-8">
+            <div className="flex flex-col items-center space-y-2 group">
+              <a 
+                href={SOCIAL_LINKS.linkedin}
+                target="_blank" 
+                rel="noopener noreferrer"
+                className="text-text-secondary hover:text-brand transition-colors duration-normal p-2 rounded-lg hover:bg-brand/5 min-h-[44px] min-w-[44px] flex items-center justify-center"
+                aria-label="LinkedIn Profile"
+              >
+                <Linkedin className="h-6 w-6" />
+              </a>
+              <span className="text-xs text-text-muted group-hover:text-text-secondary transition-colors">LinkedIn</span>
+            </div>
+            
+            <div className="flex flex-col items-center space-y-2 group">
+              <a 
+                href={SOCIAL_LINKS.github}
+                target="_blank" 
+                rel="noopener noreferrer"
+                className="text-text-secondary hover:text-brand transition-colors duration-normal p-2 rounded-lg hover:bg-brand/5 min-h-[44px] min-w-[44px] flex items-center justify-center"
+                aria-label="GitHub Profile"
+              >
+                <Github className="h-6 w-6" />
+              </a>
+              <span className="text-xs text-text-muted group-hover:text-text-secondary transition-colors">GitHub</span>
+            </div>
+            
+            <div className="flex flex-col items-center space-y-2 group">
+              <a 
+                href={SOCIAL_LINKS.email}
+                className="text-text-secondary hover:text-brand transition-colors duration-normal p-2 rounded-lg hover:bg-brand/5 min-h-[44px] min-w-[44px] flex items-center justify-center"
+                aria-label="Email"
+              >
+                <Mail className="h-6 w-6" />
+              </a>
+              <span className="text-xs text-text-muted group-hover:text-text-secondary transition-colors">Email</span>
+            </div>
           </div>
 
           {/* Resume Download */}
@@ -56,7 +67,8 @@ export function Footer() {
               variant="outline" 
               size="sm"
               onClick={downloadCV}
-              className="group"
+              className="group min-h-[44px]"
+              aria-label="Download Resume PDF"
             >
               <Download className="mr-2 h-4 w-4 group-hover:scale-110 transition-transform duration-fast" />
               Resume PDF

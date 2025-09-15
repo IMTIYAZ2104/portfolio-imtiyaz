@@ -32,7 +32,7 @@ export function ExperienceSection() {
                 <div className="flex items-center space-x-4 text-text-secondary">
                   <span className="font-medium">LearnFlu</span>
                   <span>•</span>
-                  <span>2023 - Present</span>
+                  <span>June 2025 – August 2025</span>
                 </div>
               </div>
 
