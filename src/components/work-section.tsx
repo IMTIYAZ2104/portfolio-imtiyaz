@@ -2,7 +2,8 @@ import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
 import { ExternalLink, TrendingUp, Github } from "lucide-react"
-import { PROJECTS, assertProjectLink } from "@/config/socials"
+import { PROJECTS } from "@/config/socials"
+
 
 const projects = [
   {

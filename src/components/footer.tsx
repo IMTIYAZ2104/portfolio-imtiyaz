@@ -5,16 +5,15 @@ import { SOCIALS, openResume } from "@/config/socials"
 export function Footer() {
   const currentYear = new Date().getFullYear()
 
-
   return (
     <footer className="border-t border-border bg-background">
       <div className="container py-12">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 items-center">
           {/* Brand */}
           <div className="space-y-2">
-            <div className="font-mono text-2xl font-bold text-text-primary">AM</div>
+            <div className="font-mono text-2xl font-bold text-text-primary">MI</div>
             <p className="text-text-secondary text-sm">
-              Building clean, fast MERN experiences that scale.
+              Leveraging data, ML, and analytics to deliver insights that drive impact.
             </p>
           </div>
 
@@ -33,24 +32,26 @@ export function Footer() {
               <span className="text-xs text-text-muted group-hover:text-text-secondary transition-colors">LinkedIn</span>
             </div>
             
-            <div className="flex flex-col items-center space-y-2 group">
-              <a 
-                href={SOCIALS.github}
-                target="_blank" 
-                rel="noopener noreferrer"
-                className="text-text-secondary hover:text-brand transition-colors duration-normal p-2 rounded-lg hover:bg-brand/5 min-touch flex items-center justify-center"
-                aria-label="GitHub Profile"
-              >
-                <Github className="h-6 w-6" />
-              </a>
-              <span className="text-xs text-text-muted group-hover:text-text-secondary transition-colors">GitHub</span>
-            </div>
+            {SOCIALS.github && (
+              <div className="flex flex-col items-center space-y-2 group">
+                <a 
+                  href={SOCIALS.github}
+                  target="_blank" 
+                  rel="noopener noreferrer"
+                  className="text-text-secondary hover:text-brand transition-colors duration-normal p-2 rounded-lg hover:bg-brand/5 min-touch flex items-center justify-center"
+                  aria-label="GitHub Profile"
+                >
+                  <Github className="h-6 w-6" />
+                </a>
+                <span className="text-xs text-text-muted group-hover:text-text-secondary transition-colors">GitHub</span>
+              </div>
+            )}
             
             <div className="flex flex-col items-center space-y-2 group">
               <a 
                 href={SOCIALS.email}
                 className="text-text-secondary hover:text-brand transition-colors duration-normal p-2 rounded-lg hover:bg-brand/5 min-touch flex items-center justify-center"
-                aria-label="Email Akshith"
+                aria-label="Email Mohammed Imtiyaz"
               >
                 <Mail className="h-6 w-6" />
               </a>
@@ -65,7 +66,7 @@ export function Footer() {
               size="sm"
               onClick={openResume}
               className="group min-touch"
-              aria-label="Download Akshith's resume PDF"
+              aria-label="Download Mohammed Imtiyaz's resume PDF"
             >
               <Download className="mr-2 h-4 w-4 group-hover:scale-110 transition-transform duration-fast" />
               Resume PDF
@@ -73,11 +74,11 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-8 pt-8 border-t border-border text-center">
-          <p className="text-text-muted text-sm">
-            © {currentYear} Akshith Macharla. Built with React, Vite & Tailwind CSS.
-          </p>
-        </div>
+       <div className="mt-8 pt-8 border-t border-border text-center">
+  <p className="text-text-muted text-sm">
+    © {currentYear} Mohammed Imtiyaz. Built with <span className="text-red-500">❤️</span> using React, Vite & Tailwind CSS.
+  </p>
+</div>
       </div>
     </footer>
   )

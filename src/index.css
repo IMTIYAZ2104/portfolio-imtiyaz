@@ -216,3 +216,15 @@
     min-width: 44px;
   }
 }
+
+/* Floating soft up-down animation */
+@keyframes floatSoft {
+  0%   { transform: translateY(0); }
+  50%  { transform: translateY(-20px); }
+  100% { transform: translateY(0); }
+}
+
+.float-soft {
+  animation: floatSoft 6s ease-in-out infinite;
+  will-change: transform;
+}

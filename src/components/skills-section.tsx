@@ -3,28 +3,28 @@ import { CheckCircle } from "lucide-react"
 
 const skillCategories = [
   {
-    title: "Frontend",
-    skills: ["React", "Vite", "Tailwind CSS", "Framer Motion", "TypeScript", "JavaScript", "HTML5", "CSS3"]
+    title: "Programming & Query Languages",
+    skills: ["Python", "R", "SQL", "MySQL"]
   },
   {
-    title: "Backend", 
-    skills: ["Node.js", "Express.js", "REST APIs", "Authentication", "Middleware"]
+    title: "Machine Learning & AI",
+    skills: ["Scikit-learn", "TensorFlow", "Keras", "XGBoost", "Deep Learning (CNNs)", "Reinforcement Learning"]
   },
   {
-    title: "Databases",
-    skills: ["MongoDB Atlas", "MySQL (basics)", "PostgreSQL (basics)"]
+    title: "Data Analysis & Visualization",
+    skills: ["Pandas", "NumPy", "Matplotlib", "Seaborn", "Power BI", "Tableau"]
   },
   {
-    title: "DevTools & Deployment",
-    skills: ["Git/GitHub", "Netlify", "Render", "Vite", "npm/yarn"]
+    title: "Databases & Data Management",
+    skills: ["MySQL", "Relational Databases", "Data Warehousing", "Data Mining"]
   },
   {
-    title: "Testing & Quality",
-    skills: ["Lighthouse", "Unit Testing", "Code Review", "Performance Optimization"]
+    title: "Business Intelligence & Analytics",
+    skills: ["Predictive Analytics", "Customer Segmentation", "Sales Forecasting", "Business Intelligence Dashboards"]
   },
   {
-    title: "Design & UX",
-    skills: ["Responsive Design", "UI/UX Principles", "Accessibility (WCAG-AA)", "Cross-browser Testing"]
+    title: "Tools & Platforms",
+    skills: ["Jupyter Notebook", "RapidMiner", "Weka", "Git/GitHub", "Excel (XLMiner)"]
   }
 ]
 
@@ -37,7 +37,8 @@ export function SkillsSection() {
             Skills & Toolkit
           </h2>
           <p className="text-lg text-text-secondary max-w-2xl mx-auto">
-            Technologies and methodologies I use to build accessible, performant web applications.
+            Technologies and methods I use for data science, machine learning, and
+            business intelligence — transforming data into actionable insights.
           </p>
         </div>
 
@@ -68,13 +69,15 @@ export function SkillsSection() {
           ))}
         </div>
 
-        {/* Accessibility Badge */}
+        {/* Accessibility Badge (optional for DS, we can drop if irrelevant) */}
         <div className="text-center mt-12 animate-fade-up" style={{ animationDelay: "600ms" }}>
           <div className="inline-flex items-center space-x-4 p-4 bg-card border border-card-border rounded-lg">
             <CheckCircle className="h-6 w-6 text-success" />
             <div className="text-left">
-              <div className="font-semibold text-text-primary">WCAG-AA Compliant</div>
-              <div className="text-sm text-text-secondary">Committed to building accessible experiences for all users</div>
+              <div className="font-semibold text-text-primary">Evidence-driven</div>
+              <div className="text-sm text-text-secondary">
+                Committed to building data solutions that are validated, explainable, and business-impact oriented
+              </div>
             </div>
           </div>
         </div>
