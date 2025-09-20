@@ -1,3 +1,4 @@
+// src/components/hero-section.tsx
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { ArrowDown, Download } from "lucide-react";
@@ -36,11 +37,13 @@ export function HeroSection() {
     "SQL & Python Developer",
   ];
 
-  // theme-aware particles
+  // Bigger, clearer particles
   const particleColors = isDark
     ? ["#78FFD6", "#A8FF78"]
     : ["#0F172A", "#334155", "#64748B"];
-  const particleBaseSize = isDark ? 90 : 70;
+
+  // ↑↑ make them obviously larger
+  const particleBaseSize = isDark ? 220 : 200;
   const alphaParticles = !isDark;
 
   // control when typing animation should start
@@ -48,19 +51,23 @@ export function HeroSection() {
 
   return (
     <section className="relative min-h-screen flex items-center justify-center pt-20 pb-16 overflow-hidden">
-      {/* Particles */}
-      <Particles
-        particleColors={particleColors}
-        particleCount={380}
-        particleSpread={10}
-        speed={0.12}
-        particleBaseSize={particleBaseSize}
-        sizeRandomness={1}
-        moveParticlesOnHover={true}
-        alphaParticles={alphaParticles}
-        disableRotation={false}
-      />
-
+      {/* Particles overlay (fills section, listens across window) */}
+      <div className="absolute inset-0">
+        <Particles
+          className="w-full h-full"
+          particleColors={particleColors}
+          particleCount={300}
+          particleSpread={10}
+          speed={0.12}
+          particleBaseSize={particleBaseSize}  // ← bigger size
+          sizeRandomness={0.9}
+          moveParticlesOnHover={true}
+          listenOnWindow={true}                // ← reacts over text too
+          alphaParticles={alphaParticles}
+          disableRotation={false}
+          cameraDistance={17}                  // ← slightly closer “camera” = visually larger
+        />
+      </div>
 
       <div className="container max-w-5xl relative z-10">
         <div className="text-center space-y-8 lg:space-y-12">
@@ -86,7 +93,6 @@ export function HeroSection() {
                 duration={0.6}
                 from={{ opacity: 0, y: 40 }}
                 to={{ opacity: 1, y: 0 }}
-                // after name animates, trigger roles typing
                 onLetterAnimationComplete={() =>
                   setTimeout(() => setShowRoles(true), 300)
                 }

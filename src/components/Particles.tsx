@@ -1,4 +1,4 @@
-
+// src/components/Particles.tsx
 import { useEffect, useRef } from "react";
 import { Renderer, Camera, Geometry, Program, Mesh } from "ogl";
 import "./Particles.css";
@@ -19,6 +19,7 @@ const vertex = /* glsl */ `
   attribute vec3 position;
   attribute vec4 random;
   attribute vec3 color;
+
   uniform mat4 modelMatrix;
   uniform mat4 viewMatrix;
   uniform mat4 projectionMatrix;
@@ -26,37 +27,47 @@ const vertex = /* glsl */ `
   uniform float uSpread;
   uniform float uBaseSize;
   uniform float uSizeRandomness;
+
   varying vec4 vRandom;
   varying vec3 vColor;
+
   void main() {
     vRandom = random;
     vColor = color;
+
     vec3 pos = position * uSpread;
     pos.z *= 10.0;
+
     vec4 mPos = modelMatrix * vec4(pos, 1.0);
     float t = uTime;
     mPos.x += sin(t * random.z + 6.28 * random.w) * mix(0.1, 1.5, random.x);
     mPos.y += sin(t * random.y + 6.28 * random.x) * mix(0.1, 1.5, random.w);
     mPos.z += sin(t * random.w + 6.28 * random.y) * mix(0.1, 1.5, random.z);
+
     vec4 mvPos = viewMatrix * mPos;
+
     if (uSizeRandomness == 0.0) {
       gl_PointSize = uBaseSize;
     } else {
       gl_PointSize = (uBaseSize * (1.0 + uSizeRandomness * (random.x - 0.5))) / length(mvPos.xyz);
     }
+
     gl_Position = projectionMatrix * mvPos;
   }
 `;
 
 const fragment = /* glsl */ `
   precision highp float;
+
   uniform float uTime;
   uniform float uAlphaParticles;
   varying vec4 vRandom;
   varying vec3 vColor;
+
   void main() {
     vec2 uv = gl_PointCoord.xy;
     float d = length(uv - vec2(0.5));
+
     if (uAlphaParticles < 0.5) {
       if (d > 0.5) discard;
       gl_FragColor = vec4(vColor + 0.2 * sin(uv.yxx + uTime + vRandom.y * 6.28), 1.0);
@@ -80,6 +91,8 @@ type Props = {
   cameraDistance?: number;
   disableRotation?: boolean;
   className?: string;
+  /** Track mouse across the whole window (so movement works over text too) */
+  listenOnWindow?: boolean;
 };
 
 const Particles = ({
@@ -90,11 +103,12 @@ const Particles = ({
   moveParticlesOnHover = false,
   particleHoverFactor = 1,
   alphaParticles = false,
-  particleBaseSize = 100,
+  particleBaseSize = 120, // ↑ bigger default size for better visibility
   sizeRandomness = 1,
   cameraDistance = 20,
   disableRotation = false,
   className = "",
+  listenOnWindow = true, // reacts over all hero content
 }: Props) => {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const mouseRef = useRef({ x: 0, y: 0 });
@@ -104,6 +118,8 @@ const Particles = ({
     if (!container) return;
 
     const renderer = new Renderer({ depth: false, alpha: true });
+    // Cap DPR for perf on high-DPI screens
+    renderer.dpr = Math.min(window.devicePixelRatio || 1, 2);
     const gl = renderer.gl;
     container.appendChild(gl.canvas);
     gl.clearColor(0, 0, 0, 0);
@@ -124,9 +140,19 @@ const Particles = ({
       const rect = container.getBoundingClientRect();
       const x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
       const y = -(((e.clientY - rect.top) / rect.height) * 2 - 1);
-      mouseRef.current = { x, y };
+      mouseRef.current = {
+        x: Math.max(-1, Math.min(1, x)),
+        y: Math.max(-1, Math.min(1, y)),
+      };
     };
-    if (moveParticlesOnHover) container.addEventListener("mousemove", handleMouseMove);
+
+    if (moveParticlesOnHover) {
+      if (listenOnWindow) {
+        window.addEventListener("mousemove", handleMouseMove);
+      } else {
+        container.addEventListener("mousemove", handleMouseMove);
+      }
+    }
 
     const count = particleCount;
     const positions = new Float32Array(count * 3);
@@ -171,6 +197,11 @@ const Particles = ({
 
     const particles = new Mesh(gl, { mode: gl.POINTS, geometry, program });
 
+    const prefersReduced =
+      typeof window !== "undefined" &&
+      window.matchMedia &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
     let animationFrameId: number;
     let lastTime = performance.now();
     let elapsed = 0;
@@ -179,7 +210,7 @@ const Particles = ({
       animationFrameId = requestAnimationFrame(update);
       const delta = t - lastTime;
       lastTime = t;
-      elapsed += delta * speed;
+      elapsed += delta * (prefersReduced ? speed * 0.4 : speed);
 
       program.uniforms.uTime.value = elapsed * 0.001;
 
@@ -191,7 +222,7 @@ const Particles = ({
         particles.position.y = 0;
       }
 
-      if (!disableRotation) {
+      if (!disableRotation && !prefersReduced) {
         particles.rotation.x = Math.sin(elapsed * 0.0002) * 0.1;
         particles.rotation.y = Math.cos(elapsed * 0.0005) * 0.15;
         particles.rotation.z += 0.01 * speed;
@@ -204,7 +235,13 @@ const Particles = ({
 
     return () => {
       window.removeEventListener("resize", resize);
-      if (moveParticlesOnHover) container.removeEventListener("mousemove", handleMouseMove);
+      if (moveParticlesOnHover) {
+        if (listenOnWindow) {
+          window.removeEventListener("mousemove", handleMouseMove);
+        } else {
+          container.removeEventListener("mousemove", handleMouseMove);
+        }
+      }
       cancelAnimationFrame(animationFrameId);
       if (container.contains(gl.canvas)) container.removeChild(gl.canvas);
     };
@@ -219,9 +256,18 @@ const Particles = ({
     sizeRandomness,
     cameraDistance,
     disableRotation,
+    particleColors,
+    listenOnWindow,
   ]);
 
-  return <div ref={containerRef} className={`particles-container ${className || ""}`} />;
+  return (
+    <div
+      ref={containerRef}
+      className={`particles-container ${className || ""}`}
+      // Keep it behind content but clickable content still works
+      style={{ pointerEvents: "none" }}
+    />
+  );
 };
 
 export default Particles;

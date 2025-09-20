@@ -74,12 +74,27 @@ export function Footer() {
           </div>
         </div>
 
-       <div className="mt-8 pt-8 border-t border-border text-center">
+     <div className="mt-8 pt-8 border-t border-border text-center space-y-1">
   <p className="text-text-muted text-sm">
-    © {currentYear} Mohammed Imtiyaz. Built with <span className="text-red-500">❤️</span> using React, Vite & Tailwind CSS.
+    © {currentYear} Mohammed Imtiyaz. Built with{" "}
+    <span className="text-red-500">❤️</span> using React, Vite & Tailwind CSS.
+  </p>
+  <p className="text-xs text-text-secondary">
+    Portfolio crafted by{" "}
+    <a
+      href="https://portfolio-akshith.netlify.app"
+      target="_blank"
+      rel="noopener noreferrer"
+      className="hover:text-brand underline underline-offset-2 transition-colors"
+    >
+      Akshith
+    </a>
   </p>
 </div>
+
+
       </div>
     </footer>
   )
 }
+
