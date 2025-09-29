@@ -35,9 +35,10 @@ const CASE_STUDIES: CaseStudy[] = [
     pdf: "/case-studies/reinforcement-learning-project.pdf",
     github: "https://github.com/IMTIYAZ2104/Reinforcement-Learning",
   },
+
   {
     id: "nn-assignment-d",
-    title: "Neural Networks — Assignment D",
+    title: "Neural Networks with CNN",
     description:
       "Three-part NN exercise: CNN math (conv→ReLU→pool), MLP to learn a target function, and a Bayesian-flavored ANN check.",
     tags: ["Neural Networks", "Backpropagation", "Regularization", "Learning Rate", "Python", "TensorFlow/Keras"],

@@ -29,7 +29,7 @@ export function ExperienceSection() {
                 <div className="flex flex-col sm:flex-row sm:items-center sm:space-x-4 text-text-secondary">
                   <span className="font-medium">Tata Consultancy Services</span>
                   <span className="hidden sm:inline">•</span>
-                  <span>2019 – 2022</span>
+                  <span>2019 - 2023</span>
                 </div>
               </div>
 
@@ -95,7 +95,7 @@ export function ExperienceSection() {
                 <div className="flex flex-col sm:flex-row sm:items-center sm:space-x-4 text-text-secondary">
                   <span className="font-medium">Florida Atlantic University</span>
                   <span className="hidden sm:inline">•</span>
-                  <span>2022 – 2024</span>
+                  <span>2023 – 2025</span>
                 </div>
               </div>
 
