@@ -1,11 +1,12 @@
 export const SOCIALS = {
-  linkedIn: "https://www.linkedin.com/in/mohammed-imtiyaz-b32721138/",
+  linkedIn: "https://www.linkedin.com/in/mohammed-imtiyaz2104/",
   github: "https://github.com/IMTIYAZ2104",
-  email: "mailto:mohammed.imtiyaz2104@gmail.com",
+  email: "mailto:imtiyaz.mohammed2104@gmail.com",
   phone: "tel:+15612294465",
-  resumeView: "/resume.pdf",
-  resumeDownload: "/resume.pdf",
+  resumeView: "/Imtiyaz_Resume.pdf",
+  resumeDownload: "/Imtiyaz_Resume.pdf",
 } as const;
+
 
 // ✅ Dummies so work-section doesn't crash
 export const PROJECTS = {
@@ -20,6 +21,6 @@ export function assertLink(name: keyof typeof SOCIALS): string {
   return typeof v === "string" ? v : "";
 }
 export function openResume(): void {
-  const href = SOCIALS.resumeDownload || SOCIALS.resumeView || "/resume.pdf";
+  const href = SOCIALS.resumeDownload || SOCIALS.resumeView || "/Imtiyaz_Resume.pdf";
   window.open(href, "_blank", "noopener,noreferrer");
 }
