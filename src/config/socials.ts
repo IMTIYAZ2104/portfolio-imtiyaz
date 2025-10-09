@@ -3,8 +3,8 @@ export const SOCIALS = {
   github: "https://github.com/IMTIYAZ2104",
   email: "mailto:imtiyaz.mohammed2104@gmail.com",
   phone: "tel:+15612294465",
-  resumeView: "/Imtiyaz_Resume.pdf",
-  resumeDownload: "/Imtiyaz_Resume.pdf",
+  resumeView: "/Imtiyaz_updated_resume.pdf",
+  resumeDownload: "/Imtiyaz_updated_resume.pdf",
 } as const;
 
 
@@ -21,6 +21,6 @@ export function assertLink(name: keyof typeof SOCIALS): string {
   return typeof v === "string" ? v : "";
 }
 export function openResume(): void {
-  const href = SOCIALS.resumeDownload || SOCIALS.resumeView || "/Imtiyaz_Resume.pdf";
+  const href = SOCIALS.resumeDownload || SOCIALS.resumeView || "/Imtiyaz_updated_resume.pdf";
   window.open(href, "_blank", "noopener,noreferrer");
 }
